@@ -21,6 +21,8 @@ import {
   Github
 } from "lucide-react";
 import { useState, useEffect } from "react";
+import { Section, ContactItem } from "./components";
+import { revealOnView } from "./animations";
 
 const navLinks = [
   { name: "Home", href: "#home" },
@@ -279,8 +281,7 @@ export default function App() {
       </section>
 
       {/* About Section */}
-      <section id="about" className="section-padding bg-white">
-        <div className="max-w-7xl mx-auto">
+      <Section id="about" className="bg-white">
           <div className="grid md:grid-cols-3 gap-12">
             <div className="md:col-span-1">
               <h2 className="text-4xl font-serif mb-4">Professional <br />Summary</h2>
@@ -298,22 +299,17 @@ export default function App() {
               </p>
             </div>
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Skills Section */}
-      <section id="skills" className="section-padding">
-        <div className="max-w-7xl mx-auto">
+      <Section id="skills">
           <h2 className="text-4xl font-serif mb-12 text-center">Core Expertise</h2>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
             {Object.entries(skills).map(([category, items], i) => (
               <motion.div
                 key={category}
                 className="glass p-8 rounded-3xl hover:border-accent transition-colors group"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
+                {...revealOnView({ y: 20, delay: i * 0.1 })}
               >
                 <div className="w-12 h-12 bg-accent/10 rounded-2xl flex items-center justify-center text-accent mb-6 group-hover:bg-accent group-hover:text-white transition-colors">
                   {category === "Analytics & BI" && <BarChart3 className="w-6 h-6" />}
@@ -333,12 +329,10 @@ export default function App() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Projects Section */}
-      <section id="projects" className="section-padding bg-white">
-        <div className="max-w-7xl mx-auto">
+      <Section id="projects" className="bg-white">
           <div className="flex justify-between items-end mb-12">
             <div>
               <h2 className="text-4xl font-serif mb-2">Featured Projects</h2>
@@ -351,10 +345,7 @@ export default function App() {
               <motion.div
                 key={project.title}
                 className="group relative"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.2 }}
+                {...revealOnView({ y: 30, delay: i * 0.2 })}
               >
                 <div className="aspect-video rounded-3xl overflow-hidden mb-6 relative">
                   <img 
@@ -395,21 +386,17 @@ export default function App() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Experience Section */}
-      <section id="experience" className="section-padding">
-        <div className="max-w-4xl mx-auto">
+      <Section id="experience" containerClassName="max-w-4xl mx-auto">
           <h2 className="text-4xl font-serif mb-12 text-center">Professional Journey</h2>
           <div className="space-y-12">
             {experience.map((exp, i) => (
               <motion.div
                 key={exp.role}
                 className="relative pl-8 border-l border-border"
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
+                {...revealOnView({ x: -20 })}
               >
                 <div className="absolute left-[-5px] top-0 w-[9px] h-[9px] bg-accent rounded-full" />
                 <div className="flex flex-wrap justify-between items-start mb-4 gap-2">
@@ -432,12 +419,10 @@ export default function App() {
               </motion.div>
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Education Section */}
-      <section id="education" className="section-padding bg-ink text-white">
-        <div className="max-w-7xl mx-auto">
+      <Section id="education" className="bg-ink text-white">
           <h2 className="text-4xl font-serif mb-12">Education</h2>
           <div className="grid md:grid-cols-2 gap-12">
             {education.map((edu) => (
@@ -454,12 +439,10 @@ export default function App() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Contact Section */}
-      <section id="contact" className="section-padding">
-        <div className="max-w-7xl mx-auto">
+      <Section id="contact">
           <div className="glass rounded-[3rem] overflow-hidden grid lg:grid-cols-2">
             <div className="p-12 lg:p-20 bg-ink text-white">
               <h2 className="text-5xl font-serif mb-8">Let's build <br />something <span className="italic text-accent">great</span>.</h2>
@@ -468,33 +451,9 @@ export default function App() {
               </p>
               
               <div className="space-y-6">
-                <a href="mailto:ranjithp.isab@gmail.com" className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all">
-                    <Mail className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/40 uppercase tracking-widest font-bold">Email Me</p>
-                    <p className="text-lg">ranjithp.isab@gmail.com</p>
-                  </div>
-                </a>
-                <a href="tel:+919952687257" className="flex items-center gap-4 group">
-                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center group-hover:bg-accent group-hover:border-accent transition-all">
-                    <Phone className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/40 uppercase tracking-widest font-bold">Call Me</p>
-                    <p className="text-lg">+91 99526 87257</p>
-                  </div>
-                </a>
-                <div className="flex items-center gap-4">
-                  <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
-                    <MapPin className="w-5 h-5" />
-                  </div>
-                  <div>
-                    <p className="text-xs text-white/40 uppercase tracking-widest font-bold">Location</p>
-                    <p className="text-lg">Avinashi, Tiruppur, Tamil Nadu</p>
-                  </div>
-                </div>
+                <ContactItem icon={Mail} label="Email Me" value="ranjithp.isab@gmail.com" href="mailto:ranjithp.isab@gmail.com" />
+                <ContactItem icon={Phone} label="Call Me" value="+91 99526 87257" href="tel:+919952687257" />
+                <ContactItem icon={MapPin} label="Location" value="Avinashi, Tiruppur, Tamil Nadu" />
               </div>
 
               <div className="flex gap-4 mt-12">
@@ -534,8 +493,7 @@ export default function App() {
               </form>
             </div>
           </div>
-        </div>
-      </section>
+      </Section>
 
       {/* Footer */}
       <footer className="py-12 border-t border-border">
